@@ -76,6 +76,18 @@ fmt: setup
 vet: fmt
 	go vet -composites=false ./pkg/... ./cmd/...
 
+# Dev loop named in CLAUDE.md (`make build test vet lint`); mirrors the CI go-build,
+# go-test and golangci-lint jobs. PHONY because `build/` is a directory.
+.PHONY: build test lint
+build:
+	go build ./...
+
+test:
+	go test ./... -race -coverprofile=cover.out
+
+lint:
+	golangci-lint run ./...
+
 # ---------------------------------------------------------------------------
 # Cross-platform multi-arch images (buildx) — THE go-forward path.
 # Each target drives the existing build/Dockerfile.ecds-<c>.buildkit directly.
